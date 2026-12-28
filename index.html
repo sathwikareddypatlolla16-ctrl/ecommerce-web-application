@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="ShopNest demo online store with product catalog, cart and order tracking.">
+  <title>ShopNest — Everyday finds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#"><span class="brand-icon">S</span> shopnest<span class="brand-dot">.</span></a>
+  <div class="header-search"><span>⌕</span><input id="searchInput" placeholder="Search products..." aria-label="Search products"></div>
+  <nav><button id="ordersBtn" class="nav-button">My orders</button><button id="adminBtn" class="nav-button hidden">Admin</button><button id="loginBtn" class="nav-button">Login</button><button id="logoutBtn" class="nav-button hidden">Logout</button><button id="cartBtn" class="cart-button">Cart <span id="cartCount">0</span></button></nav>
+</header>
+<section class="hero">
+  <div><p class="eyebrow">THE LITTLE THINGS, BETTER</p><h1>Find your next<br><span>favourite thing.</span></h1><p>Thoughtful picks for everyday living.</p><button class="hero-button" id="shopNowBtn">Explore collection <span>→</span></button></div>
+  <div class="hero-art"><div class="sun"></div><div class="hero-shape shape-one"></div><div class="hero-shape shape-two"></div><div class="hero-tag">GOOD FINDS<br>GOOD DAYS ✦</div></div>
+</section>
+<main class="content">
+  <div class="section-heading"><div><p class="eyebrow">CURATED FOR YOU</p><h2>Popular products</h2></div><p id="productCount" class="muted"></p></div>
+  <div id="categories" class="categories"></div>
+  <div id="productGrid" class="product-grid"></div>
+  <div id="emptyProducts" class="empty hidden"><h3>No products found</h3><p>Try another search or category.</p></div>
+  <section id="adminPanel" class="admin-panel hidden">
+    <div class="section-heading"><div><p class="eyebrow">STORE MANAGEMENT</p><h2>Admin dashboard</h2></div></div>
+    <form id="productForm" class="product-form">
+      <input id="pName" placeholder="Product name" required><input id="pPrice" type="number" min="0" step="0.01" placeholder="Price (₹)" required>
+      <input id="pCategory" placeholder="Category" required><input id="pStock" type="number" min="0" placeholder="Stock" required>
+      <input id="pImage" placeholder="Image URL (optional)"><input id="pDescription" placeholder="Short description">
+      <button class="primary" type="submit">Add product</button>
+    </form>
+    <p class="admin-hint">To create the first admin, follow the setup instructions in README.md. Public registration always creates a normal user account.</p>
+  </section>
+</main>
+<footer>Made for everyday discoveries <span>✦</span></footer>
+
+<div id="authModal" class="overlay hidden"><section class="dialog">
+  <button class="close" data-close="authModal">×</button><p class="eyebrow">WELCOME TO SHOPNEST</p><h2 id="authTitle">Login</h2>
+  <form id="authForm"><input id="authName" class="hidden" placeholder="Your name"><input id="authEmail" type="email" placeholder="Email address" required><input id="authPassword" type="password" placeholder="Password (8+ characters)" minlength="8" required><button id="authSubmit" class="primary full">Login</button></form>
+  <p id="authError" class="error"></p><p class="switch-auth" id="switchAuth">New here? <button>Create an account</button></p>
+</section></div>
+
+<div id="cartDrawer" class="overlay hidden"><section class="drawer">
+  <div class="drawer-head"><div><p class="eyebrow">YOUR BAG</p><h2>Shopping cart</h2></div><button class="close" data-close="cartDrawer">×</button></div>
+  <div id="cartItems" class="cart-items"></div><div class="cart-bottom"><div class="total-row"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div><button id="checkoutBtn" class="primary full">Proceed to checkout</button><p class="muted tiny">Demo project: no real payment is collected.</p></div>
+</section></div>
+
+<div id="checkoutModal" class="overlay hidden"><section class="dialog"><button class="close" data-close="checkoutModal">×</button><p class="eyebrow">ALMOST THERE</p><h2>Delivery details</h2><form id="checkoutForm"><label for="shippingAddress">Shipping address</label><textarea id="shippingAddress" rows="4" required placeholder="House / street, city, state, PIN code"></textarea><button class="primary full">Place order</button></form><p id="checkoutError" class="error"></p></section></div>
+
+<div id="ordersModal" class="overlay hidden"><section class="dialog wide"><button class="close" data-close="ordersModal">×</button><p class="eyebrow">ORDER HISTORY</p><h2>My orders</h2><div id="ordersList"></div></section></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
